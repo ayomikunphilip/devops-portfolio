@@ -3,54 +3,232 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Ajayi Ayomikun Philip, Junior DevOps and Cloud Engineer portfolio: AWS, Azure, Terraform, Ansible and CI/CD.">
-<title>Ajayi Ayomikun Philip | Junior DevOps and Cloud Engineer</title>
+<meta name="description" content="Ajayi Ayomikun Philip, DevOps and Cloud Engineer portfolio: AWS, Azure, Terraform, Ansible, Docker, Kubernetes and CI/CD.">
+<title>Ajayi Ayomikun Philip | DevOps and Cloud Engineer</title>
 <style>
-body{margin:0;font-family:system-ui,sans-serif;background:#0b1120;color:#cbd5e1;line-height:1.6}
-main{max-width:800px;margin:auto;padding:24px}
-header,footer{text-align:center;padding:30px 0}
-.photo{width:150px;height:150px;border-radius:50%;object-fit:cover;border:3px solid #38bdf8}
-h1{font-size:2.3rem;line-height:1.2;margin:16px 0 0;color:#fff}
-h2{color:#38bdf8;margin-top:40px}
-h3{color:#fff;margin:0 0 6px}
-.card{background:#1e293b;padding:20px;border-radius:12px;margin-bottom:16px;border:1px solid #334155}
-.card:hover{border-color:#38bdf8}
-a{color:#38bdf8}
-.btn{display:inline-block;background:#38bdf8;color:#0b1120;padding:10px 22px;margin:4px;border-radius:8px;text-decoration:none;font-weight:bold}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:54px}
+body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:#f8fafc;color:#1e293b;line-height:1.75}
+a{text-decoration:none}
+.wrap{width:min(1040px,100% - 40px);margin:auto}
+nav{position:sticky;top:0;z-index:5;background:#070d1ff2;display:flex;justify-content:center;gap:24px;padding:12px}
+nav a{color:#fff;font-weight:600;font-size:.92rem;position:relative;padding:3px 0}
+nav a::after{content:"";position:absolute;left:0;bottom:-2px;width:100%;height:3px;border-radius:3px;background:#fbbf24;transform:scaleX(0);transition:transform .3s}
+nav a:hover::after,nav a.active::after{transform:scaleX(1)}
+nav a.active{color:#fbbf24}
+header{position:relative;overflow:hidden;background:#070d1f;color:#fff;padding:72px 0}
+header::before{content:"";position:absolute;inset:0;background-image:linear-gradient(#38bdf81a 1px,transparent 1px),linear-gradient(90deg,#38bdf81a 1px,transparent 1px);background-size:44px 44px;animation:grid 6s linear infinite}
+canvas{position:absolute;inset:0;width:100%;height:100%}
+.hero{position:relative;display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:center}
+.intro>*{animation:rise .8s ease both}
+.intro>:nth-child(2){animation-delay:.25s}
+.intro>:nth-child(3){animation-delay:.5s}
+.intro>:nth-child(4){animation-delay:.75s}
+.hello{color:#38bdf8;font-weight:700}
+h1{font-size:clamp(2.2rem,5vw,3.6rem);line-height:1.15}
+.role{color:#fbbf24;font-size:1.3rem;font-weight:700;margin:12px 0 26px;min-height:2.4em}
+#typed{border-right:3px solid #38bdf8;padding-right:3px;animation:blink .8s step-end infinite}
+.photo{display:block;justify-self:center;width:min(270px,68vw);aspect-ratio:1;border-radius:50%;object-fit:cover;border:5px solid #38bdf8;box-shadow:0 0 50px #2563eb99;animation:float 4s ease-in-out infinite}
+.actions{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-block;border:2px solid #38bdf8;border-radius:8px;padding:9px 22px;font-weight:700;color:#fff;transition:.25s}
+.btn:hover,.btn:focus-visible{transform:translateY(-4px);background:#38bdf8;color:#070d1f;box-shadow:0 10px 24px #38bdf866}
+.primary{background:#fbbf24;border-color:#fbbf24;color:#070d1f}
+.primary:hover,.primary:focus-visible{background:#fde68a;border-color:#fde68a;box-shadow:0 10px 24px #fbbf2466}
+section{padding:70px 0}
+.dark{background:#0f172a;color:#e2e8f0}
+h2{font-size:2rem;line-height:1.2;margin-bottom:30px}
+h2::after{content:"";display:block;width:70px;height:5px;border-radius:9px;margin-top:10px;background:linear-gradient(90deg,#2563eb,#fbbf24)}
+.about p{max-width:780px;margin-bottom:18px}
+.about p:last-child{border-left:5px solid #fbbf24;padding-left:16px;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.card{background:#1e293b;border:1px solid #334155;border-bottom:4px solid #38bdf8;border-radius:12px;padding:24px;transition:translate .25s,border-color .25s,box-shadow .25s}
+.card:hover{translate:0 -6px;border-bottom-color:#fbbf24;box-shadow:0 16px 30px #38bdf833}
+.card h3{color:#fff;font-size:1.08rem}
+.icon{width:52px;height:52px;border-radius:12px;background:#2563eb;display:grid;place-items:center;margin-bottom:14px;transition:.25s}
+.icon svg{width:30px;height:30px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.card:hover .icon{background:#b45309;rotate:-8deg}
+.project{background:#070d1f;color:#e2e8f0;border:3px solid #fbbf24;border-radius:16px;padding:30px;box-shadow:0 16px 36px #0f172a33}
+.project+.project{margin-top:24px;border-color:#38bdf8}
+.project h3{color:#fff;font-size:1.45rem}
+.project ul{margin:12px 0 0 20px}
+.tags{color:#38bdf8;font-weight:700;margin:10px 0 22px}
+.contact{text-align:center}
+.contact h2::after{margin-inline:auto}
+.contact p{margin-bottom:24px}
+.contact .actions{justify-content:center}
+footer{background:#070d1f;color:#cbd5e1;text-align:center;padding:26px 70px}
+#top{position:fixed;right:18px;bottom:18px;z-index:6;width:48px;height:48px;border:0;border-radius:50%;background:#fbbf24;color:#070d1f;font-size:1.4rem;cursor:pointer;opacity:0;visibility:hidden;translate:0 20px;transition:.35s}
+#top.show{opacity:1;visibility:visible;translate:0 0}
+.js .reveal{opacity:0;transform:translateY(30px);transition:opacity .7s,transform .7s}
+.js .reveal.visible{opacity:1;transform:none}
+@keyframes rise{from{opacity:0;transform:translateY(28px)}}
+@keyframes grid{to{background-position:44px 44px}}
+@keyframes float{50%{translate:0 -12px}}
+@keyframes blink{50%{border-color:transparent}}
+@media (min-width:761px) and (max-width:1000px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:760px){.hero{grid-template-columns:1fr;text-align:center}.photo{order:-1}.intro .actions{justify-content:center}.grid{grid-template-columns:1fr}section{padding:54px 0}nav{gap:18px}.project{padding:22px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<main>
-<header>
-  <img class="photo" src="photo.png" alt="Photo of Ajayi Ayomikun Philip">
-  <h1>Ajayi Ayomikun Philip</h1>
-  <p>Junior DevOps and Cloud Engineer | AWS · Azure · Terraform · CI/CD</p>
-  <a class="btn" href="mailto:ayomikunajayi98@gmail.com">Contact Me</a>
-  <a class="btn" href="https://github.com/ayomikunphilip">GitHub</a>
-  <a class="btn" href="https://www.linkedin.com/in/ayomikunphilip">LinkedIn</a>
-  <a class="btn" href="https://medium.com/@ayomikunajayi98">Medium</a>
+<nav><a href="#home" class="active">Home</a><a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#contact">Contact</a></nav>
+
+<header id="home">
+  <canvas id="net" aria-hidden="true"></canvas>
+  <div class="wrap hero">
+    <div class="intro">
+      <p class="hello">Hello, I am</p>
+      <h1>Ajayi Ayomikun Philip</h1>
+      <p class="role"><span id="typed">DevOps Engineer</span></p>
+      <div class="actions"><a class="btn primary" href="#contact">Contact Me</a><a class="btn" href="#projects">View My Work</a></div>
+    </div>
+    <img class="photo" src="photo.png" alt="Photo of Ajayi Ayomikun Philip">
+  </div>
 </header>
 
-<h2>About Me</h2>
-<p>I am a Junior DevOps and Cloud Engineer with hands-on internship experience at The CloudAdvisory. I have worked on cloud deployment projects on AWS and Azure, using Terraform for infrastructure, Ansible for configuration and Azure DevOps for CI/CD pipelines.</p>
-<p>I am building my skills in Linux, Bash, Docker, Kubernetes and GitHub Actions. I enjoy solving problems, documenting what I learn and using tools like Claude Code to support my workflow. I am open to entry-level DevOps and cloud opportunities.</p>
+<main>
+<section id="about">
+  <div class="wrap about reveal">
+    <h2>About Me</h2>
+    <p>I am a DevOps and Cloud Engineer passionate about building reliable infrastructure, automating operational processes, and improving how software is developed, deployed, and maintained. My focus is on creating efficient, scalable, and secure cloud environments that enable teams to deliver software with greater speed and confidence.</p>
+    <p>I have hands-on experience working with Amazon Web Services (AWS) and Microsoft Azure, provisioning and managing cloud infrastructure using Terraform, and automating configuration management with Ansible. I work comfortably in Linux environments, using Bash scripting to automate repetitive tasks, troubleshoot system issues, and improve operational efficiency.</p>
+    <p>My technical experience includes containerization with Docker and container orchestration with Kubernetes, alongside application deployment and Nginx reverse proxy configuration. I use Git and GitHub for version control and collaboration, and build CI/CD workflows with GitHub Actions and Azure DevOps to automate application build, testing, and deployment processes.</p>
+    <p>I approach engineering challenges with an automation-first mindset, prioritising infrastructure consistency, security, maintainability, scalability, and reliability. I am continuously expanding my knowledge of cloud architecture, container orchestration, infrastructure automation, and modern DevOps practices.</p>
+    <p>For me, DevOps is more than a collection of tools. It is about building dependable systems, improving collaboration between development and operations, solving infrastructure challenges, and creating efficient delivery processes that make a meaningful difference.</p>
+  </div>
+</section>
 
-<h2>Tech Stack</h2>
-<div class="card"><h3>Cloud Platforms</h3>AWS · Microsoft Azure</div>
-<div class="card"><h3>Operating System and Scripting</h3>Linux · Bash</div>
-<div class="card"><h3>Infrastructure as Code and Configuration</h3>Terraform · Ansible</div>
-<div class="card"><h3>CI/CD</h3>Azure DevOps · GitHub Actions</div>
-<div class="card"><h3>Containers and Orchestration</h3>Docker · Kubernetes</div>
-<div class="card"><h3>Agentic AI</h3>Claude Code</div>
-<div class="card"><h3>Version Control and Project Management</h3>Git · GitHub · Jira</div>
+<section id="skills" class="dark">
+  <div class="wrap">
+    <h2>Technical Skills</h2>
+    <div class="grid">
+      <div class="card reveal"><div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18h11a4 4 0 0 0 0-8 6 6 0 0 0-11.5-1A4.5 4.5 0 0 0 7 18z"/></svg></div><h3>Cloud Platforms</h3><p>AWS (VPC, EC2, RDS, Security Groups), Microsoft Azure</p></div>
+      <div class="card reveal"><div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3M13 15h4"/></svg></div><h3>Systems and Scripting</h3><p>Linux (Ubuntu), Bash, SSH, Nginx reverse proxy</p></div>
+      <div class="card reveal"><div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg></div><h3>Infrastructure as Code</h3><p>Terraform, Ansible (roles, templates, handlers)</p></div>
+      <div class="card reveal"><div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14-4L4 9M4 4v5h5M4 13a8 8 0 0 0 14 4l2-2M20 20v-5h-5"/></svg></div><h3>CI/CD</h3><p>Azure DevOps, GitHub Actions</p></div>
+      <div class="card reveal"><div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9"/></svg></div><h3>Containers</h3><p>Docker, Kubernetes</p></div>
+      <div class="card reveal"><div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="7" ry="2.5"/><path d="M5 5v14c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5V5M5 12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5"/></svg></div><h3>Databases and Runtime</h3><p>MySQL, Amazon RDS, Node.js, PM2</p></div>
+      <div class="card reveal"><div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div><h3>Security</h3><p>Ansible Vault, SSH keys, private subnets, restricted access rules</p></div>
+      <div class="card reveal"><div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="8" r="2.5"/><path d="M6 8.5v7M18 10.5c0 4-6 3-11 6"/></svg></div><h3>Collaboration and Tools</h3><p>Git, GitHub, Jira, Claude Code</p></div>
+    </div>
+  </div>
+</section>
 
-<h2>Projects</h2>
-<div class="card"><h3>EpicBook Deployment</h3><p>Deployed the EpicBook app on a virtual machine with a managed MySQL database, using Terraform and Ansible.</p></div>
-<div class="card"><h3>Book Review App</h3><p>A three-tier deployment built with Terraform, supported by Claude Code and Terraform MCP.</p></div>
-<div class="card"><h3>EpicBook on Azure</h3><p>Deployed EpicBook on Azure using two Azure DevOps pipelines.</p></div>
-<div class="card"><h3>DevOps Portfolio Website</h3><p>A responsive portfolio version-controlled with GitHub and continuously deployed with Netlify.</p><a href="https://github.com/ayomikunphilip/devops-portfolio">View code</a></div>
+<section id="projects">
+  <div class="wrap reveal">
+    <h2>Projects</h2>
+    <div class="project">
+      <h3>EpicBook: Automated AWS Deployment</h3>
+      <p>I automated the deployment of an online bookstore app on AWS, from the network to a working website.</p>
+      <ul>
+        <li>Provisioned a VPC, EC2 server and private RDS MySQL database with Terraform</li>
+        <li>Configured the server and deployed the app with three Ansible roles</li>
+        <li>Set up Nginx as a reverse proxy and kept the Node.js app running with PM2</li>
+        <li>Protected the database password with Ansible Vault and limited SSH to one IP</li>
+      </ul>
+      <p class="tags">AWS &bull; Terraform &bull; Ansible &bull; Nginx &bull; Node.js &bull; MySQL &bull; PM2</p>
+      <a class="btn primary" href="https://github.com/ayomikunphilip/aws-three-role-ansible-deployment">View Code</a>
+    </div>
+    <div class="project">
+      <h3>Portfolio Website</h3>
+      <p>A responsive site with continuous deployment.</p>
+      <p class="tags">HTML &bull; CSS &bull; JavaScript &bull; Netlify</p>
+      <a class="btn" href="https://github.com/ayomikunphilip/devops-portfolio">View Code</a>
+    </div>
+  </div>
+</section>
 
-<footer>Lagos, Nigeria</footer>
+<section id="contact" class="dark contact">
+  <div class="wrap reveal">
+    <h2>Let's Connect</h2>
+    <p>Based in Lagos, Nigeria. I am open to DevOps and cloud opportunities.</p>
+    <div class="actions"><a class="btn primary" href="mailto:ayomikunajayi98@gmail.com">Email Me</a><a class="btn" href="https://github.com/ayomikunphilip">GitHub</a><a class="btn" href="https://www.linkedin.com/in/ayomikunphilip">LinkedIn</a><a class="btn" href="https://medium.com/@ayomikunajayi98">Medium</a></div>
+  </div>
+</section>
 </main>
+
+<footer>&copy; 2026 Ajayi Ayomikun Philip</footer>
+<button id="top" type="button" aria-label="Back to top">&uarr;</button>
+
+<script>
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// Typing animation
+const phrases = ['DevOps Engineer', 'Cloud Infrastructure Engineer', 'Automation Enthusiast'];
+const typed = document.getElementById('typed');
+let p = 0, c = phrases[0].length, deleting = true;
+function type() {
+  c += deleting ? -1 : 1;
+  typed.textContent = phrases[p].slice(0, c);
+  let wait = deleting ? 40 : 80;
+  if (!deleting && c === phrases[p].length) { deleting = true; wait = 1600; }
+  else if (deleting && c === 0) { deleting = false; p = (p + 1) % phrases.length; wait = 300; }
+  setTimeout(type, wait);
+}
+if (!calm) setTimeout(type, 2000);
+
+// Scroll reveals
+if ('IntersectionObserver' in window && !calm) {
+  document.documentElement.classList.add('js');
+  const watcher = new IntersectionObserver(entries => entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('visible'); watcher.unobserve(e.target); }
+  }), { threshold: 0 });
+  document.querySelectorAll('.reveal').forEach(el => watcher.observe(el));
+}
+
+// Active navigation and back to top
+const links = document.querySelectorAll('nav a');
+const topButton = document.getElementById('top');
+function onScroll() {
+  let current = 'home';
+  links.forEach(a => {
+    const id = a.getAttribute('href').slice(1);
+    if (document.getElementById(id).getBoundingClientRect().top <= 140) current = id;
+  });
+  if (innerHeight + scrollY >= document.documentElement.scrollHeight - 5) current = 'contact';
+  links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + current));
+  topButton.classList.toggle('show', scrollY > 400);
+}
+addEventListener('scroll', onScroll, { passive: true });
+onScroll();
+topButton.addEventListener('click', () => scrollTo({ top: 0, behavior: calm ? 'auto' : 'smooth' }));
+
+// Moving network nodes
+const canvas = document.getElementById('net');
+const ctx = canvas.getContext('2d');
+let nodes = [];
+function setup() {
+  canvas.width = canvas.offsetWidth;
+  canvas.height = canvas.offsetHeight;
+  nodes = Array.from({ length: Math.min(60, Math.floor(canvas.width / 14)) }, () => ({
+    x: Math.random() * canvas.width, y: Math.random() * canvas.height,
+    dx: (Math.random() - 0.5) * 0.5, dy: (Math.random() - 0.5) * 0.5
+  }));
+}
+function draw() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  nodes.forEach((n, i) => {
+    n.x += n.dx; n.y += n.dy;
+    if (n.x < 0 || n.x > canvas.width) n.dx *= -1;
+    if (n.y < 0 || n.y > canvas.height) n.dy *= -1;
+    ctx.fillStyle = i % 5 ? '#38bdf8' : '#fbbf24';
+    ctx.beginPath(); ctx.arc(n.x, n.y, 2, 0, Math.PI * 2); ctx.fill();
+    nodes.slice(i + 1).forEach(m => {
+      const d = Math.hypot(n.x - m.x, n.y - m.y);
+      if (d < 100) {
+        ctx.strokeStyle = 'rgba(56,189,248,' + (1 - d / 100) * 0.4 + ')';
+        ctx.beginPath(); ctx.moveTo(n.x, n.y); ctx.lineTo(m.x, m.y); ctx.stroke();
+      }
+    });
+  });
+  if (!calm) requestAnimationFrame(draw);
+}
+let lastWidth = innerWidth;
+addEventListener('resize', () => {
+  if (innerWidth !== lastWidth) { lastWidth = innerWidth; setup(); if (calm) draw(); }
+});
+setup();
+draw();
+</script>
 </body>
 </html>
